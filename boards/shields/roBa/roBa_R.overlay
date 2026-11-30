@@ -56,57 +56,24 @@
             ;
 };
 
-// タイピング後 300ms 以内は AML を起動しない
-// クリックボタンを押しても AML を維持する位置: MB4(6) MB3(7) MB5(8) LCLK(18,19,31) RCLK(20,32)
-&zip_temp_layer {
-    require-prior-idle-ms = <300>;
-    excluded-positions = <6 7 8 18 19 20 31 32>;
-};
-
+// オリジナルroBaの挙動をinput-processorで再現(新ドライバは automouse-layer / scroll-layers 非対応)
 &trackball_listener {
     status = "okay";
     device = <&trackball>;
 
-    // ベース: MOUSE_L(4) を自動起動(10秒間有効) → 未起動時はカーソル移動を抑制
-    input-processors = <&zip_temp_layer 4 10000>, <&zip_xy_scaler 0 1>, <&trackball_speed_rip>;
+    // ベース: MOUSE(4) を自動起動(700ms。オリジナルのAUTOMOUSE_TIMEOUT_MS) → 未起動時はカーソル移動を抑制
+    input-processors = <&zip_temp_layer 4 700>, <&zip_xy_scaler 0 1>, <&trackball_speed_rip>;
 
-    // SCROLL_L(5) が有効なとき: ボール移動をスクロールに変換(標準速度)
+    // SCROLL(5) が有効なとき: ボール移動をスクロールに変換(オリジナルのSCROLL_TICK=16相当)
     scroll_active {
         layers = <5>;
         input-processors = SCROLL_CHAIN(1, 16);
     };
 
-    // MOUSE_L が有効なとき: 通常のカーソル移動を許可（ベースをスキップ）
+    // MOUSE(4) が有効なとき: 通常のカーソル移動を許可（ベースをスキップ）
     mouse_active {
         layers = <4>;
         input-processors = <&zip_xy_scaler 1 1>, <&trackball_speed_rip>;
-    };
-
-    // MOUSE_CTRL_L(2) が有効なとき: Spaceホールドでの使用のため移動を許可
-    mouse_ctrl_active {
-        layers = <2>;
-        input-processors = <&zip_xy_scaler 1 1>, <&trackball_speed_rip>;
-    };
-
-    // SLOWTRACKBALL_L(9) が有効なとき: カーソル移動を低速化(標準の1/3。
-    // torabo-tsuki-lpの標準比(1/6 ÷ 1/2 = 1/3)に合わせた比率)
-    slow_cursor {
-        layers = <9>;
-        input-processors = <&zip_xy_scaler 1 3>, <&trackball_speed_rip>;
-    };
-
-    // SLOWSCROLL_L(10) が有効なとき: スクロールを低速化(標準の1/2。
-    // torabo-tsuki-lpの標準比(1/8 ÷ 1/4 = 1/2)に合わせた比率)
-    slow_scroll {
-        layers = <10>;
-        input-processors = SCROLL_CHAIN(1, 32);
-    };
-
-    // FASTRSCROLL_L(11) が有効なとき: スクロールを高速化(標準の6倍。
-    // torabo-tsuki-lpの標準比(3/2 ÷ 1/4 = 6倍)に合わせた比率)
-    fast_scroll {
-        layers = <11>;
-        input-processors = SCROLL_CHAIN(3, 8);
     };
 };
 
