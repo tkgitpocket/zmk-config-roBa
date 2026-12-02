@@ -32,7 +32,7 @@ uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
 | ファイル | 役割 |
 |------|---------|
 | [config/roBa.keymap](config/roBa.keymap) | キーマップ全体: レイヤー・コンボ・ビヘイビア・マクロ |
-| [config/west.yml](config/west.yml) | ZMK依存関係マニフェスト（cormoran/zmk main+dya = ZMK 4系、cormoran版pmw3610ドライバ、DYA Studioモジュール、zmk-layout-shift v2） |
+| [config/west.yml](config/west.yml) | ZMK依存関係マニフェスト（cormoran/zmk main+dya = ZMK 4系、cormoran版pmw3610ドライバ、DYA Studioモジュール） |
 | [boards/shields/roBa/roBa.dtsi](boards/shields/roBa/roBa.dtsi) | 共通ハードウェア定義: kscanマトリクス（4行×11列）、エンコーダー、トラックボールリスナー |
 | [boards/shields/roBa/roBa_L.overlay](boards/shields/roBa/roBa_L.overlay) | 左手側: col-gpios 6本、エンコーダー有効 |
 | [boards/shields/roBa/roBa_R.overlay](boards/shields/roBa/roBa_R.overlay) | 右手側: col-gpios 5本、col-offset=6、SPI経由のPMW3610トラックボール |
@@ -55,17 +55,13 @@ uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
 | 3 | ARROW | 矢印・ショートカット |
 | 4 | MOUSE | マウスボタン（トラックボールAMLで自動起動、700ms） |
 | 5 | SCROLL | トラックボールスクロールモード（`&lt 5` で起動） |
-| 6 | layer_6 | Bluetooth・`&studio_unlock`・`&tog_ls_on` |
+| 6 | layer_6 | Bluetooth・`&studio_unlock` |
 
 レイヤーを追加・並び替える場合は、`roBa.keymap` 側の数値と `roBa_R.overlay` の `trackball_listener` 内の `layers = <N>` を手動で整合させること。
 
 ### トラックボール
 
 cormoran版PMW3610ドライバは `automouse-layer` / `scroll-layers` に非対応のため、`roBa_R.overlay` の `trackball_listener`（input-processor）でオリジナルの挙動を再現している。AML＝`zip_temp_layer 4 700`、スクロール＝レイヤー5で `SCROLL_CHAIN(1, 16)`。速度は `trackball_speed_rip` / `trackball_scroll_rip` でDYA Studioから調整できる。
-
-### 日本語配列対応（zmk-layout-shift）
-
-`&kp` はzmk-layout-shift v2によりUS配列キーコードをJIS配列OS向けに自動変換する。初回フラッシュ後はレイヤー6の `&tog_ls_on` を一度押すこと（設定は不揮発保存）。
 
 ### エンコーダー
 

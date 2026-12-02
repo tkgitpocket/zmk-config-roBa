@@ -2,8 +2,6 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
-    - name: kot149
-      url-base: https://github.com/kot149
     - name: cormoran
       url-base: https://github.com/cormoran
   projects:
@@ -15,9 +13,6 @@ manifest:
     - name: zmk-driver-pmw3610-with-custom-studio-rpc
       remote: cormoran
       revision: main
-    - name: zmk-layout-shift
-      remote: kot149
-      revision: v2
     - name: zmk-module-ble-management
       remote: cormoran
       revision: main
